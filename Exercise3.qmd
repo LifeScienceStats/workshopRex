@@ -1,0 +1,95 @@
+---
+title: "Workshop day 4 - exercise 3"
+date: today
+format: pdf
+editor: visual
+---
+
+## Introduction
+
+In this exercise you are asked to perform a survival analysis. You will receive data (demographic/clinical and survival) about two cohorts from the ADAPT trial.
+
+The clinicians expect that specific risk definitions might be associated with survival. Based on their definitions you will construct variables that will serve as population flags for subgroup analyses, where survival will be compared between risk groups and cohorts using the Kaplan-Meier method.
+
+The task is to produce a mini-report using Quarto which consists of three parts:
+
+1.  descriptive statistics of the risk groups
+
+    1.  number and % of the patients in each risk group, and
+
+    2.  number and % of the patients in the group of " achieving at least one of the risk factors",
+
+stratified by cohort.
+
+2.  estimated survival for the above-mentioned groups, stratified by cohort
+3.  Kaplan-Meier plot for the group " achieving at least one of the risk factors", stratified by cohort
+
+These are the defined risk factors:
+
+-   a\) c/pN0-1, RS \> 25 and endocrine responder
+
+-   b\) in all premenopausal patients: · c/pN0, RS 0-15 with at least 1 of the following risk factors (baseline Ki-67 ≥ 20%; G3; PR 0%; c/pT2-4) AND endocrine poor-responder
+
+-   c\) c/pN0, RS 16-25, irrespective of ET response
+
+-   d\) c/pN1, RS ≤ 25, irrespective of ET response
+
+-   e\) in all postmenopausal patients
+
+    -   1\) c/pN0, RS ≤ 25 with at least 2 of the following risk factors (baseline Ki-67 ≥ 20%; G3; PR 0%; c/pT2-4) AND endocrine poor-responder, and
+
+    -   2\) c/pN1, RS ≤ 25
+
+-   f\) 3 positive lymph nodes AND either 1 of the following risk factors (baseline Ki-67 ≥ 20%; G3; PR 0%; c/pT2-4; endocrine poor-responder) OR o 1-2 positive lymph nodes AND at least 2 of the following risk factors (baseline Ki-67 ≥ 20%; G3; PR 0%; c/pT2-4) AND endocrine poor-responder
+
+-   g\) c/pN2, RS ≤ 25 and endocrine responder
+
+## Packages
+
+For all the data transformation you can either use the base R, or `tidyverse` (mainly `dplyr`).
+
+You can use te `readxl` package for data import.
+
+Survival analyses are performed using the `survival` package, and for the graphs I recommend `survminer::ggsurvplot()`.
+
+The functions for descriptive tables are available within the `gtsummary` library. For survival tables it might, however, be easier to just build a data frame and then render it by using one of the formatting functions we discussed on Day 3 of our workshop.
+
+Please report your output as `pdf` or `html`, as these are easier to start out with and the focus of this exercise is not necessarily on reporting.
+
+Don't spend too much time on the data transformation. If you want you can skip some risk group definitions, but it might be helpful to practice. Make sure that all the packages you need are installed and include the loading a.k.a. `library(package)` at the beginning of your script.
+
+Make use of documentation and online materials in case you are stuck!
+
+## Variables
+
+From the CT dataset, the variables you need are:
+
+-   "Progesterone Receptor % (primary central)"
+
+-   "Menopausal Status" / "MenopausalStatus"
+
+-   "Ki-67 (primary central) / Ki67_base"
+
+-   "RS" / "RecurrenceScore"
+
+-   "pT"
+
+-   "posLN"
+
+-   "pN"
+
+-   "ET_response"
+
+-   "grading"
+
+-   "PR_cont"
+
+Not in all cases the same name is provided for the same variables in the two data sets.
+
+Note, before you add the data to your directory, make sure that the .gitignore file is adjusted such, that the data is nor pushed to github.
+
+For the report, you can either write an Rscript ans source it from Quarto, or you could also directly work in Quarto.
+
+Good luck! And in case you get frustrated, here is a picture of dogs utilizing the force of the pipe ... :)
+
+![](images/clipboard-3391766499.png){width="464"}
